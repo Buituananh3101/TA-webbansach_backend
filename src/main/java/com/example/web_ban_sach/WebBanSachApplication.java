@@ -1,13 +1,13 @@
-package com.example.webbansach_backend;
+package com.example.web_ban_sach;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class WebbansachBackendApplication {
+public class WebBanSachApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(WebbansachBackendApplication.class, args);
+		SpringApplication.run(WebBanSachApplication.class, args);
 	}
 
 }
