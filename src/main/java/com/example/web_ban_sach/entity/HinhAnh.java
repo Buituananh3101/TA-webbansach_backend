@@ -1,12 +1,30 @@
 package com.example.web_ban_sach.entity;
+import jakarta.persistence.*;
 import lombok.Data;
 
+@Entity
 @Data
+@Table(name = "hinh_anh")
 public class HinhAnh {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "ma_hinh_anh")
     private int maHinhAnh;
+
+    @Column(name = "ten_hinh_anh", length = 256)
     private String tenHinAnh;
+
+    @Column(name = "la_icon") //tiny int
     private boolean laIcon;
+
+    @Column(name = "duong_dan")
     private String duongDan;
+
+    @Lob
+    @Column(name = "du_lieu_anh") // columnDefinition = "LONGTEXT"
     private String duLieuAnh;
-    private Sach sach;// sách chứa hình ảnh này
+
+    @ManyToOne(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.DETACH, CascadeType.REFRESH}) // Xóa ảnh --> ko chắc xóa sách
+    @JoinColumn(name = "ma_sach", nullable = false) // nullable = false : ảnh đó bắt buộc phải thuộc 1 quyển sách
+    private Sach sach;
 }
