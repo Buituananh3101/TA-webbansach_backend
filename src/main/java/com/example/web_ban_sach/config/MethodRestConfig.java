@@ -17,7 +17,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 @Configuration
 public class MethodRestConfig implements RepositoryRestConfigurer {
 
-    private String url = "http://localhost:8080";
+    private String url = "http://localhost:3000";
 
     @Autowired
     private EntityManager entityManager;
@@ -30,16 +30,24 @@ public class MethodRestConfig implements RepositoryRestConfigurer {
         config.exposeIdsFor(entityManager.getMetamodel().getEntities().stream().map(Type::getJavaType).toArray(Class[]::new));
         //     lấy id cho các entity, các entity được lấy bằng cấu trúc phúc tạp kia, nếu ko thì điền lẻ từng cái cx đc
 
+
         //// CORS : Cho fe gọi be
-        cors.addMapping("/**").allowedOrigins(url).allowedMethods("GET", "POST", "PUT", "DELETE");
+        cors.addMapping("/**")
+                .allowedOrigins(url)
+                .allowedMethods("GET", "POST", "PUT", "DELETE");
 
-        //// Disable quyền call API, tắt đi cho dễ test
 
-//        HttpMethod[] chanCacPhuongThuc = {HttpMethod.POST, HttpMethod.PUT, HttpMethod.DELETE, HttpMethod.PATCH,};
+        //// Disable quyền call API, tắt đi cho dễ test\
+//        HttpMethod[] chanCacPhuongThuc = {
+//                HttpMethod.POST,
+//                HttpMethod.PUT,
+//                HttpMethod.DELETE,
+//                HttpMethod.PATCH,};
 //        disableHttpMethods(TheLoai.class, config, chanCacPhuongThuc);
 //
 //        HttpMethod[] phuongThucDelete =  {HttpMethod.DELETE};
 //        disableHttpMethods(NguoiDung.class, config, phuongThucDelete);
+
     }
 
     //-------------
