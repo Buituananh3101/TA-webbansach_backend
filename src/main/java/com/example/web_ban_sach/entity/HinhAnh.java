@@ -20,8 +20,9 @@ public class HinhAnh {
     @Column(name = "duong_dan")
     private String duongDan;
 
+
+    @Column(name = "du_lieu_anh", columnDefinition = "LONGTEXT") // columnDefinition = "LONGTEXT" : Lưu ảnh nặng BASE 64
     @Lob
-    @Column(name = "du_lieu_anh") // columnDefinition = "LONGTEXT"
     private String duLieuAnh;
 
     @ManyToOne(cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.DETACH, CascadeType.REFRESH}) // Xóa ảnh --> ko chắc xóa sách
