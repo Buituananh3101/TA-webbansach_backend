@@ -31,10 +31,10 @@ public class MethodRestConfig implements RepositoryRestConfigurer {
         //     lấy id cho các entity, các entity được lấy bằng cấu trúc phúc tạp kia, nếu ko thì điền lẻ từng cái cx đc
 
 
-        //// CORS : Cho fe gọi be
-        cors.addMapping("/**")
-                .allowedOrigins(url)
-                .allowedMethods("GET", "POST", "PUT", "DELETE");
+//        //// CORS : Cho fe gọi be
+//        cors.addMapping("/**")
+//                .allowedOrigins(url)
+//                .allowedMethods("GET", "POST", "PUT", "DELETE");
 
 
         //// Disable quyền call API, tắt đi cho dễ test\

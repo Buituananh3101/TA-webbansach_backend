@@ -7,4 +7,6 @@ import org.springframework.data.rest.core.annotation.RepositoryRestResource;
 @RepositoryRestResource(path="quyen")
 public interface QuyenRepository extends JpaRepository<Quyen, Integer> {
 
+    // phân quyền
+    public Quyen findByTenQuyen(String tenQuyen);
 }
