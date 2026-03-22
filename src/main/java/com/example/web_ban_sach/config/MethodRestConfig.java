@@ -17,7 +17,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 @Configuration
 public class MethodRestConfig implements RepositoryRestConfigurer {
 
-    private String url = "http://localhost:3000";
+    private String url = "http://localhost:3000"; // port của fe
 
     @Autowired
     private EntityManager entityManager;

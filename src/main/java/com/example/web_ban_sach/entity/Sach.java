@@ -27,6 +27,9 @@ public class Sach {
     @Column(name="mo_ta", columnDefinition = "TEXT")
     private String moTa;
 
+    @Column(name="thong-tin-chi-tiet", columnDefinition = "TEXT")
+    private String thongTinChiTiet;
+
     @Column(name="gia_niem_yet")
     private double giaNiemYet;
 
