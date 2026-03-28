@@ -41,6 +41,12 @@ public class NguoiDung {
     @Column(name = "dia_chi_giao_hang")
     private String diaChiGiaoHang;
 
+    @Column(name="da_kich_hoat")
+    private boolean daKichHoat;
+
+    @Column(name="ma_kich_hoat")
+    private String makichHoat;
+
     @OneToMany(mappedBy = "nguoiDung", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.DETACH, CascadeType.REFRESH})
     private List<SuDanhGia> danhSachSuDanhGia;
 
