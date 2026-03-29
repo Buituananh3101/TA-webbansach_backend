@@ -21,4 +21,11 @@ public class TaiKhoanController {
         ResponseEntity<?> response = taiKhoanService.dangKyNguoiDung(nguoiDung);
         return response;
     }
+
+    @CrossOrigin(origins = "http://localhost:3000/") // Cho phép 1 server được gọi trực tiếp  vào post
+    @GetMapping("/kich-hoat")
+    public ResponseEntity<?> kichHoatTaiKhoan(@RequestParam String email, @RequestParam String maKichHoat){
+        ResponseEntity<?> response = taiKhoanService.kichHoatTaiKhoan(email,maKichHoat);
+        return response;
+    }
 }

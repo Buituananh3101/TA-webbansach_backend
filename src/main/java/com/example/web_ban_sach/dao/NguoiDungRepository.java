@@ -7,10 +7,13 @@ import org.springframework.data.rest.core.annotation.RepositoryRestResource;
 @RepositoryRestResource(path="nguoi-dung")
 public interface NguoiDungRepository extends JpaRepository<NguoiDung, Integer> {
 
-    // user ko trùng
+    //// user ko trùng
     public boolean existsByTenDangNhap(String tenDangNhap);
     public boolean existsByEmail(String email);
 
     // phân quyền
     public  NguoiDung findByTenDangNhap(String tenDangNhap);
+
+    //// Email
+    public  NguoiDung findByEmail(String email);
 }
