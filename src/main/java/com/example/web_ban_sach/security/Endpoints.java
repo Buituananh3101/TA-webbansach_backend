@@ -27,4 +27,13 @@ public class Endpoints {
     public static final String[] ADMIN_POST_ENDPOINTS = {
             "/sach",
     };
+
+    public static final String[] ADMIN_PUT_ENDPOINTS = { //123SuaSach
+            "/sach/**",    //123SuaSach - Admin được phép PUT (sửa) sách
+    }; //123SuaSach
+
+    public static final String[] ADMIN_DELETE_ENDPOINTS = { //123SuaSach
+            "/sach/**",    //123SuaSach - Admin được phép DELETE sách
+            "/hinh-anh/**", //123SuaSach - Admin được phép DELETE ảnh
+    }; //123SuaSach
 }

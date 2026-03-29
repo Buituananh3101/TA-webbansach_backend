@@ -47,13 +47,17 @@ public class SecurityConfiguration {
                         .requestMatchers(HttpMethod.POST, Endpoints.PUBLIC_POST_ENDPOINTS).permitAll()
                         .requestMatchers(HttpMethod.GET, Endpoints.ADMIN_GET_ENDPOINTS).hasAnyAuthority("ROLE_ADMIN")
                         .requestMatchers(HttpMethod.POST, Endpoints.ADMIN_POST_ENDPOINTS).hasAnyAuthority("ROLE_ADMIN")
+                        .requestMatchers(HttpMethod.PUT, Endpoints.ADMIN_PUT_ENDPOINTS).hasAnyAuthority("ROLE_ADMIN") //123SuaSach
+                        .requestMatchers(HttpMethod.PATCH, Endpoints.ADMIN_PUT_ENDPOINTS).hasAnyAuthority("ROLE_ADMIN") //123SuaSach
+                        .requestMatchers(HttpMethod.DELETE, Endpoints.ADMIN_DELETE_ENDPOINTS).hasAnyAuthority("ROLE_ADMIN") //123SuaSach
                         .anyRequest().authenticated());
         http.cors(cors -> {
             cors.configurationSource(request -> {
                 CorsConfiguration corsConfig = new CorsConfiguration();
                 corsConfig.addAllowedOrigin(Endpoints.front_end_host);
                 ;
-                corsConfig.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE"));
+                // corsConfig.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE")); Cũ
+                corsConfig.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "PATCH", "DELETE")); //123SuaSach - Thêm PATCH
                 corsConfig.addAllowedHeader("*");
                 return corsConfig;
             });
