@@ -5,5 +5,5 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 
 public interface UserService extends UserDetailsService {
 
-    public NguoiDung finByUsername(String username);
+    public NguoiDung findByUsername(String tenDangNhap);
 }

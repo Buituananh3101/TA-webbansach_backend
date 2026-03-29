@@ -20,9 +20,7 @@ import java.util.stream.Collectors;
 @Service
 public class UserServiceImpl implements UserService {
 
-
     private NguoiDungRepository nguoiDungRepository;
-
 
     private QuyenRepository quyenRepository;
 
@@ -31,11 +29,8 @@ public class UserServiceImpl implements UserService {
         this.quyenRepository = quyenRepository;
     }
 
-
     @Override
-    public NguoiDung finByUsername(String tenDangNhap) {
-        return nguoiDungRepository.findByTenDangNhap(tenDangNhap);
-    }
+    public NguoiDung findByUsername(String tenDangNhap) { return nguoiDungRepository.findByTenDangNhap(tenDangNhap);}
 
     // để Spring hiểu
     @Override
@@ -44,13 +39,15 @@ public class UserServiceImpl implements UserService {
         if (nguoiDung == null) {
             throw new UsernameNotFoundException("Tài khoản không tồn tại :<");
         }
-        User user = new User(nguoiDung.getTenDangNhap(), nguoiDung.getMatKhau(), rolesToAuthorities(nguoiDung.getDanhSachQuyen()));
+        User user = new User(nguoiDung.getTenDangNhap(), nguoiDung.getMatKhau(),
+                rolesToAuthorities(nguoiDung.getDanhSachQuyen()));
         // :)) stackover bảo thế
         return user;
     }
 
-    private Collection<? extends GrantedAuthority> rolesToAuthorities(Collection<Quyen> quyens){
-        return quyens.stream().map(quyen -> new SimpleGrantedAuthority(quyen.getTenQuyen())).collect(Collectors.toList());
+    private Collection<? extends GrantedAuthority> rolesToAuthorities(Collection<Quyen> quyens) {
+        return quyens.stream().map(quyen -> new SimpleGrantedAuthority(quyen.getTenQuyen()))
+                .collect(Collectors.toList());
         // :)) stackover bảo thế
     }
 
