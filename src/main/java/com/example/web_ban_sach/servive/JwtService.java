@@ -26,26 +26,25 @@ public class JwtService {
     private UserService userService;
 
     // Tạo JWT dựa trên tên đăng nhập
-    public  String generateToken(String tenDangNhap){
+    public String generateToken(String tenDangNhap) {
         Map<String, Object> claims = new HashMap<>();
         NguoiDung nguoiDung = userService.findByUsername(tenDangNhap);
-
 
         boolean isAdmin = false;
         boolean isStaff = false;
         boolean isUser = false;
 
-        if(nguoiDung!=null && nguoiDung.getDanhSachQuyen().size()>0){
+        if (nguoiDung != null && nguoiDung.getDanhSachQuyen().size() > 0) {
             List<Quyen> list = nguoiDung.getDanhSachQuyen();
-            for(Quyen q: list){
-                if(q.getTenQuyen().equals("ROLE_ADMIN")){
-                    isAdmin=true;
+            for (Quyen q : list) {
+                if (q.getTenQuyen().equals("ROLE_ADMIN")) {
+                    isAdmin = true;
                 }
-                if(q.getTenQuyen().equals("ROLE_STAFF")){
-                    isStaff=true;
+                if (q.getTenQuyen().equals("ROLE_STAFF")) {
+                    isStaff = true;
                 }
-                if(q.getTenQuyen().equals("ROLE_USER")){
-                    isUser=true;
+                if (q.getTenQuyen().equals("ROLE_USER")) {
+                    isUser = true;
                 }
             }
         }
@@ -56,50 +55,67 @@ public class JwtService {
     }
 
     // Tọa JWT với các claim đã chọn
-    private String  createToken(Map<String, Object> claims, String tenDangNhap){
+    private String createToken(Map<String, Object> claims, String tenDangNhap) {
         return Jwts.builder()
                 .setClaims(claims)
                 .setSubject(tenDangNhap)
                 .setIssuedAt(new Date(System.currentTimeMillis()))
-                .setExpiration(new Date(System.currentTimeMillis()+30*60*1000))
+                .setExpiration(new Date(System.currentTimeMillis() + 30 * 60 * 1000))
                 .signWith(SignatureAlgorithm.HS256, getSigneKey())
                 .compact();
     }
 
     // Lấy serect key
-    private Key getSigneKey (){
+    private Key getSigneKey() {
         byte[] keyBytes = Decoders.BASE64.decode(SECRET);
         return Keys.hmacShaKeyFor(keyBytes);
     }
 
+//    // Trích xuất thông tin
+//    private Claims extractAllClaims(String token) {
+//        return Jwts.parser().setSigningKey(getSigneKey()).parseClaimsJws(token).getBody();
+//    }
+//
+//    // Trích xuất 1 thông tin cụ thể
+//    public <T> T extractClaim(String token, Function<Claims, T> claimsTFunction) {
+//        final Claims claims = extractAllClaims(token);
+//        return claimsTFunction.apply(claims);
+//    }
+
     // Trích xuất thông tin
     private Claims extractAllClaims(String token){
-        return Jwts.parser().setSigningKey(getSigneKey()).parseClaimsJws(token).getBody();
+        try {
+            return Jwts.parser().setSigningKey(getSigneKey()).parseClaimsJws(token).getBody();
+        } catch (Exception e) {
+            // Token hết hạn hoặc không hợp lệ → trả về null để filter xử lý
+            return null;
+        }
     }
 
     // Trích xuất 1 thông tin cụ thể
     public <T> T extractClaim(String token, Function<Claims, T> claimsTFunction){
         final Claims claims = extractAllClaims(token);
+        if (claims == null) return null; // token lỗi → trả null
         return claimsTFunction.apply(claims);
     }
 
     // Kiểm tra thời gian hết hạn từ JWT
-    public Date extractExpiration(String token){
+    public Date extractExpiration(String token) {
         return extractClaim(token, Claims::getExpiration);
     }
 
     // Kiểm tra thời gian hết hạn từ JWT
-    public String extractUsername(String token){
+    public String extractUsername(String token) {
         return extractClaim(token, Claims::getSubject);
     }
 
     // Kiểm tra JWT đã hết hạn
-    private Boolean isTokenExpired(String token){
+    private Boolean isTokenExpired(String token) {
         return extractExpiration(token).before(new Date());
     }
 
     // Kiểm tra token có hợp lệ ko
-    public Boolean validateToken(String token, UserDetails userDetails){
+    public Boolean validateToken(String token, UserDetails userDetails) {
         final String tenDangNhap = extractUsername(token);
         return (tenDangNhap.equals(userDetails.getUsername()) && !isTokenExpired(token));
     }
