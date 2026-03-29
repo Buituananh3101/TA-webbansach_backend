@@ -47,9 +47,9 @@ public class NguoiDung {
     @Column(name="ma_kich_hoat")
     private String makichHoat;
 
-    @Column(name = "avatar", columnDefinition = "LONGTEXT") // columnDefinition = "LONGTEXT" : Lưu ảnh nặng BASE 64
-    @Lob
-    private String avatar;
+//    @Column(name = "avatar", columnDefinition = "LONGTEXT") // columnDefinition = "LONGTEXT" : Lưu ảnh nặng BASE 64
+//    @Lob
+//    private String avatar;
 
     @OneToMany(mappedBy = "nguoiDung", fetch = FetchType.LAZY, cascade = {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.DETACH, CascadeType.REFRESH})
     private List<SuDanhGia> danhSachSuDanhGia;
