@@ -49,6 +49,7 @@ public class SecurityConfiguration {
                         .requestMatchers(HttpMethod.POST, Endpoints.ADMIN_POST_ENDPOINTS).hasAnyAuthority("ROLE_ADMIN")
                         .requestMatchers(HttpMethod.PUT, Endpoints.ADMIN_PUT_ENDPOINTS).hasAnyAuthority("ROLE_ADMIN") //123SuaSach
                         .requestMatchers(HttpMethod.PATCH, Endpoints.ADMIN_PUT_ENDPOINTS).hasAnyAuthority("ROLE_ADMIN") //123SuaSach
+                        .requestMatchers(HttpMethod.PATCH, Endpoints.ADMIN_PATCH_ENDPOINTS).hasAnyAuthority("ROLE_ADMIN") //123XoaTamThoi - bảo vệ xoa-tam-thoi & khoi-phuc
                         .requestMatchers(HttpMethod.DELETE, Endpoints.ADMIN_DELETE_ENDPOINTS).hasAnyAuthority("ROLE_ADMIN") //123SuaSach
                         .anyRequest().authenticated());
         http.cors(cors -> {
