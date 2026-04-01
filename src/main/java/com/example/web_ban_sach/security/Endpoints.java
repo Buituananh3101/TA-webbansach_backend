@@ -22,7 +22,7 @@ public class Endpoints {
     public static final String[] ADMIN_GET_ENDPOINTS = {
             "/nguoi-dung",
             "/nguoi-dung/**",
-            "/sach/da-xoa",          //123XoaTamThoi - Admin xem danh sách sách đã xóa tạm thời
+            "/admin/sach/da-xoa",          //123XoaTamThoi - Admin xem danh sách sách đã xóa tạm thời
     };
 
     public static final String[] ADMIN_POST_ENDPOINTS = {
@@ -39,8 +39,8 @@ public class Endpoints {
     }; //123SuaSach
 
     public static final String[] ADMIN_PATCH_ENDPOINTS = { //123XoaTamThoi
-            "/sach/*/xoa-tam-thoi",   //123XoaTamThoi - Admin xóa tạm thời sách
-            "/sach/*/khoi-phuc",      //123XoaTamThoi - Admin khôi phục sách
+            "/admin/sach/*/xoa-tam-thoi",   //123XoaTamThoi - Admin xóa tạm thời sách
+            "/admin/sach/*/khoi-phuc",      //123XoaTamThoi - Admin khôi phục sách
     }; //123XoaTamThoi
 }
 
