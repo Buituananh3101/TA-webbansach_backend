@@ -17,7 +17,6 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 // 123XoaTamThoi - Controller tùy chỉnh xử lý xóa tạm thời và khôi phục sách
-// Dùng /admin/sach thay vì /sach để tránh xung đột với Spring Data REST (RepositoryRestResource)
 @RestController
 @RequestMapping("/admin/sach")
 @CrossOrigin(origins = "http://localhost:3000")
